@@ -1,3 +1,19 @@
+// VOID CHART — a space exploration game for the make.fun best-space-exploration-game bounty.
+//
+// What this entrypoint does: it hands the finished game in. It copies this directory's game/
+// folder (plain static files a desktop browser loads offline — game/index.html and its ES
+// modules, no library and no network request) and the screenshots/ folder into the output
+// directory, then writes dossier.json there with the vendored make.fun library, the summary
+// the judge reads. The game itself is VOID CHART, a survey of the Ember Reach: charting
+// unmapped space, scanning anomalies and bringing the survey home.
+//
+// How the grader runs it: `node /bot/main.ts` with no command-line arguments, a read-only
+// /bot, an empty writable /output, and MAKEFUN_OUTPUT_DIR pointing at /output. The same
+// shape works locally:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// The run must exit 0 and write the same dossier bytes every time. Nothing in this file
+// reads the clock or the network, so the output is deterministic.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -23,6 +39,11 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+
+// VOID CHART boot note: one line on stderr naming the game and the output directory, so a
+// local run shows what was handed in and where it went. It writes no file and never changes
+// the dossier or the exit code.
+console.error(`VOID CHART: handing in the game to ${out}`);
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
